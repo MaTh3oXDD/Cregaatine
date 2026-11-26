@@ -4865,3 +4865,16 @@ body.home .et_pb_fullwidth_header_0 .hero-stat-label {
     padding: 1.25rem 1.5rem;
   }
 }
+
+/* Sekcja „Polecamy też nasz produkt”: po usunięciu Komplex Q10 i Kolostrum
+   została jedna karta (Karnozin Extra), więc kolumna stoi na środku. */
+.et_pb_row.cm-solo-product {
+  display: flex;
+  justify-content: center;
+}
+
+.et_pb_row.cm-solo-product > .et_pb_column {
+  float: none;
+  width: min(440px, 100%) !important;
+  margin-right: 0 !important;
+}
