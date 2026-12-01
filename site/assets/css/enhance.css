@@ -3079,7 +3079,7 @@ body.home .et_pb_section_1 .et_pb_row_0 h2 {
 }
 
 /* ================================================================
-   "Zapraszamy do współracy" — partnership invitation
+   "Zapraszamy do współpracy" — partnership invitation
 
    Audience: personal trainers, athletes, gym owners, supplement
    retailers. The section has exactly one job: get them to write to
@@ -4607,6 +4607,7 @@ body.single-post .et_post_meta_wrapper.award-masthead {
 .award-hero .hero-eyebrow { order: 1; }
 .award-hero h1.entry-title { order: 2; }
 .award-hero .hero-ctas { order: 3; }
+.award-hero .cm-bridge { order: 4; }
 
 /* Divi caps the homepage hero module at 1200px and centres it; the
    award hero has no Divi module around it, so it takes the same cap
@@ -4877,4 +4878,23 @@ body.home .et_pb_fullwidth_header_0 .hero-stat-label {
   float: none;
   width: min(440px, 100%) !important;
   margin-right: 0 !important;
+}
+
+/* Static copy: WordPress comments cannot be posted, so the form,
+   the "0 komentarzy" counter and the empty recent-comments widget are hidden. */
+#comment-wrap,
+.comments-number,
+.widget_recent_comments { display: none !important; }
+
+/* The partner rows also carry Divi's .et_pb_row_5col class, so the phone
+   rules written for the stat strip turned them back into flex rows and
+   each row stranded one logo. Keep them flattened into the logo wall. */
+body.home .et_pb_section_10 > .et_pb_row.et_pb_row_5col:has(.et_pb_column_1_5) {
+  display: contents !important;
+}
+/* With the rows flattened, Divi's clearfix ::after becomes a zero-width
+   flex item that still takes two gaps and pushes logos onto new lines. */
+body.home .et_pb_section_10 > .et_pb_row::before,
+body.home .et_pb_section_10 > .et_pb_row::after {
+  display: none !important;
 }

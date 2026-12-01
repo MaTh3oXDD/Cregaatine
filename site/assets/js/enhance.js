@@ -306,3 +306,51 @@
   );
   candidates.forEach(function (el) { io.observe(el); });
 })();
+
+/* Static hosting has no PHP: the Divi contact form opens the visitor's mail app,
+   the search box goes to a site-restricted web search. */
+(function () {
+  var MAIL = "biuro@carno-med.pl";
+
+  function val(form, id) {
+    var el = form.querySelector('[data-original_id="' + id + '"]');
+    return el ? el.value.trim() : "";
+  }
+
+  function say(form, text) {
+    var box = form.parentNode.querySelector(".et-pb-contact-message");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "et-pb-contact-message";
+      form.parentNode.insertBefore(box, form);
+    }
+    box.textContent = text;
+  }
+
+  document.addEventListener("submit", function (e) {
+    var form = e.target;
+    if (form.matches(".et_pb_contact_form")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var name = val(form, "imie"), phone = val(form, "numer"),
+          email = val(form, "email"), msg = val(form, "wiadomosc");
+      var cap = form.querySelector(".et_pb_contact_captcha");
+      if (!name || !email || !msg) { say(form, "Uzupełnij imię, adres e-mail i wiadomość."); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say(form, "Podaj poprawny adres e-mail."); return; }
+      if (cap && parseInt(cap.value, 10) !== (+cap.dataset.first_digit) + (+cap.dataset.second_digit)) {
+        say(form, "Wynik działania jest nieprawidłowy."); return;
+      }
+      var body = msg + "\n\n--\n" + name + "\n" + email + (phone ? "\ntel. " + phone : "");
+      say(form, "Otwieramy Twój program pocztowy. Jeśli się nie otworzy, napisz na " + MAIL + ".");
+      window.location.href = "mailto:" + MAIL +
+        "?subject=" + encodeURIComponent("Wiadomość ze strony CreGAAtine – " + name) +
+        "&body=" + encodeURIComponent(body);
+    } else if (form.matches(".et-search-form, .search-form, #searchform")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var q = (form.querySelector('[name="s"]') || {}).value || "";
+      var site = location.host + location.pathname.replace(/^(\/Cregaatine\/demo)?\/.*$/, "$1");
+      window.location.href = "https://www.google.com/search?q=" + encodeURIComponent("site:" + site + " " + q.trim());
+    }
+  }, true);
+})();

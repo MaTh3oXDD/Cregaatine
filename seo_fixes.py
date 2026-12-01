@@ -398,7 +398,6 @@ ORGANIZATION = {
     },
     "sameAs": [
         "https://www.facebook.com/cregaatine.polska",
-        "https://www.instagram.com/cregaatine.pl/",
         "https://sklep.cregaatine.pl/",
     ],
 }
